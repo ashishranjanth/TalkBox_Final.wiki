@@ -1,7 +1,7 @@
 The app is organized in various classes and structures, with the levels of organization described below.
 
 ### Table of Contents
-* [Data Structure](https://github.com/ashishranjanth/TalkBox2/wiki/Design-Specification#data-structure)
+* [Data Structure](https://github.com/ashishranjanth/TalkBox_Final/wiki/Design-Specification#data-structure)
 * [High Level Organization](high-level-organization)
 * [Individual Components](individual-components)
   * [The File Chooser](the-file-chooser)
@@ -36,7 +36,7 @@ A decision was made to refactor the program such that the Simulator was simply a
 The overarching class diagram of these classes is presented as follows:
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/ashishranjanth/TalkBox2/master/Images/Main222.png" width="400">
+<img src="https://raw.githubusercontent.com/ashishranjanth/TalkBox_Final/master/Images/Main222.png" width="400">
 </p>
 
 The lowest-based class is the `Main` class, as by definition it extends the `Application` class and initiates the application itself via the `start()` method, which then directly creates and displays `SplashStage`.
@@ -52,7 +52,7 @@ The only event which triggers the stage to pass control is the `Open Simulator` 
 ## The File Chooser
 As with most applications, TallBox presents a Document / File Chooser upon application launch:
 
-![diag1](https://github.com/ashishranjanth/TalkBox2/blob/master/Images/sbjnksb.png)
+![diag1](https://github.com/ashishranjanth/TalkBox_Final/blob/master/Images/sbjnksb.png)
 
 The main method immediately invokes `SplashStage`. From here, the user may
 * Open a recent file
@@ -71,7 +71,7 @@ The `ConfigStage` is the most prominent stage, and is where the user previews an
 * Importing audio via FileChooser or Drag 'n Drop
 * Launching the simulator
 
-![config](https://github.com/ashishranjanth/TalkBox2/blob/master/Images/config.png)
+![config](https://github.com/ashishranjanth/TalkBox_Final/blob/master/Images/config.png)
 
 The layout of the stage consists of a paginated FlowPane of `AudioButton`s, which is a class extending `Button` to provide easy access and customization for the button's properties and `TalkBoxData`, and maintaining a consistent style. Each `AudioButton` instance has a context menu, graphic, text, and drag and drop capabilities. 
 
@@ -99,7 +99,7 @@ History.getInstance().undo();
 ```
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/ashishranjanth/TalkBox2/master/Images/undo.png" width="500">
+<img src="https://raw.githubusercontent.com/ashishranjanth/TalkBox_Final/master/Images/undo.png" width="500">
 </p>
 
 ## The Simulator
@@ -107,7 +107,7 @@ The `SimulatorStage` is launched via `View > Open Simulator` from the `ConfigSta
 * **Default**: This mode uses a FlowPane of `SimButton`s, in which each button displays their respective names and graphics. When pressed, the audio plays and the frequency field of the button's `Entry` is incremented.
 * **Custom** This mode uses a FlowPane of `CustomPhraseButton`s. Each page in the pagination is associated with a part of speech as designated in the `ConfigStage`'s `Custom Phrase List`. Each button per page then corresponds to a data element in the list. The user selects a variety of these words, and a custom phrase is generated in real-time and displayed on the Simulator.
 
-![sim](https://github.com/ashishranjanth/TalkBox2/blob/master/Images/sim.png)
+![sim](https://github.com/ashishranjanth/TalkBox_Final/blob/master/Images/sim.png)
 
 ## The Audio Wizard
 The audio wizard is invoked when either a button whose `Entry == null` is clicked, or when a button is right clicked > `Change` is selected. Each pane extends the `WizardPane` class to be incorporated into the Wizard. As well, each pane overrides the `WizardPane` `onEnteringPage()` method to set the corresponding next pane. In the wizard, the user goes through the following sequence:
@@ -120,11 +120,11 @@ The audio wizard is invoked when either a button whose `Entry == null` is clicke
 
 Once the user completes the Wizard, a new `Entry` is created and assigned to its corresponding button. 
 
-![wiz](https://github.com/ashishranjanth/TalkBox2/blob/master/Images/configgggg.png)
+![wiz](https://github.com/ashishranjanth/TalkBox_Final/blob/master/Images/configgggg.png)
 
 # Sequence Diagram
 The most common user action would be configuring an audio button using the `AddAudioView`. In doing so, the following sequence of method calls occur: 
 
-![seq](https://github.com/ashishranjanth/TalkBox2/blob/master/Images/njjkgg66g.png)
+![seq](https://github.com/ashishranjanth/TalkBox_Final/blob/master/Images/njjkgg66g.png)
 
 As shown, the view creates instances of the various panes and executes them sequentially. Only one of `RecordingPane`, `TTSPane`, and 'RecordPane` instances are shown to the user, depending on the selection made in `IntroPane`. After the selected pane, the name of the audio is set and the image is chosen. The stage returns to ConfigStage.
